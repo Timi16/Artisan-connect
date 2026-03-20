@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
-import { AppLayout } from '@/components/AppLayout'
+import { AppLayout } from '@/components/PageTransition'
 import { ArtisanProfile } from '@/pages/ArtisanProfile'
 import { BecomeArtisan } from '@/pages/BecomeArtisan'
 import { FindArtisan } from '@/pages/FindArtisan'

@@ -1,24 +1,28 @@
-import { NavLink as RouterNavLink, type NavLinkProps } from 'react-router-dom'
+import { NavLink as RouterNavLink, NavLinkProps } from "react-router-dom";
+import { forwardRef } from "react";
+import { cn } from "@/lib/utils";
 
-import { cn } from '@/lib/utils'
-
-type Props = Omit<NavLinkProps, 'className'> & {
-  className?: string
+interface NavLinkCompatProps extends Omit<NavLinkProps, "className"> {
+  className?: string;
+  activeClassName?: string;
+  pendingClassName?: string;
 }
 
-function NavLink({ className, ...props }: Props) {
-  return (
-    <RouterNavLink
-      className={({ isActive }) =>
-        cn(
-          'rounded-md px-3 py-2 text-sm font-medium transition-colors',
-          isActive ? 'bg-primary text-primary-foreground' : 'text-muted-foreground hover:text-foreground',
-          className,
-        )
-      }
-      {...props}
-    />
-  )
-}
+const NavLink = forwardRef<HTMLAnchorElement, NavLinkCompatProps>(
+  ({ className, activeClassName, pendingClassName, to, ...props }, ref) => {
+    return (
+      <RouterNavLink
+        ref={ref}
+        to={to}
+        className={({ isActive, isPending }) =>
+          cn(className, isActive && activeClassName, isPending && pendingClassName)
+        }
+        {...props}
+      />
+    );
+  },
+);
 
-export { NavLink }
+NavLink.displayName = "NavLink";
+
+export { NavLink };
